@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中学生日语 - 存在句学习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Sans GB', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a6fa5, #2c4a7a);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #2c4a7a;
+            margin: 2rem 0 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #eaeaea;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #4a6fa5;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e1e8ed;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+        
+        .example {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-left: 5px solid #4a6fa5;
+            padding: 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .japanese {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .translation {
+            color: #666;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        
+        .highlight-green {
+            color: #2e7d32;
+            font-weight: bold;
+            background-color: #e8f5e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .highlight-blue {
+            color: #1565c0;
+            font-weight: bold;
+            background-color: #e3f2fd;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .exercise {
+            background: linear-gradient(135deg, #e8f4fd, #d4e7fa);
+            border: 2px solid #b8d4f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.8rem 0;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #4a6fa5;
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4a6fa5, #3a5a80);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(74, 111, 165, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 111, 165, 0.4);
+            background: linear-gradient(135deg, #3a5a80, #2c4a7a);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #4a6fa5, #3a5a80);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .summary-table th {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1565c0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎌 中学生日语 - 存在句学习</h1>
+        <p>掌握日语存在句的基本用法和句型 | 無意志と有意志の存在文</p>
+    </header>
+    
+    <div class="container">
+        <section class="card">
+            <h2>📝 一、存在句基本句式A - 某物在某地</h2>
+            <p>描述"某物在某地"的句子，在日语中叫做"存在句"。</p>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-green">ペン</span>は<span class="highlight-blue">机の上</span>にあります</div>
+                <div class="translation">笔在桌子上</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-green">本</span>は<span class="highlight-blue">カバンの中</span>にあります</div>
+                <div class="translation">书在包里</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-green">東京タワー</span>は<span class="highlight-blue">東京</span>にあります</div>
+                <div class="translation">东京塔在东京</div>
+            </div>
+            
+            <p>可以发现，<span class="highlight-green">绿色字</span>的部分在意义上属于"物"，而<span class="highlight-blue">蓝色字</span>的部分属于"地点"。</p>
+            
+            <p>表示物的名词后，使用助词<span class="highlight-green">は</span>来提示主题，而表示<span class="highlight-blue">地点</span>的名词后，使用助词<span class="highlight-blue">に</span>提示存在的地点/位置。</p>
+            
+            <p>存在句的基本句型为：<strong>物 は 場所 に あります</strong>。</p>
+            
+            <div class="exercise">
+                <h3>🖊️ 练习</h3>
+                <p>4）蛋糕在桌子上：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案（例：ケーキはテーブルの上にあります）">
+                
+                <p>5）涩谷在东京：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案">
+                
+                <p>6）小樽在北海道：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案">
+                
+                <button class="btn">检查答案</button>
+            </div>
+            
+            <p>以上6个句子，都是针对"某物在哪里"问题的回答。</p>
+            <p>疑问句形式：<strong>物 は 場所 に ありますか</strong>。</p>
+        </section>
+        
+        <section class="card">
+            <h2>📚 二、存在句基本句式B - 某地有某物</h2>
+            <p>描述"某地有某物"的句子，在日语中也叫做"存在句"。</p>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-blue">机の上</span>に<span class="highlight-green">ペン</span>があります</div>
+                <div class="translation">桌子上有笔</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-blue">カバンの中</span>に<span class="highlight-green">本</span>があります</div>
+                <div class="translation">包里有书</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese"><span class="highlight-blue">東京</span>に<span class="highlight-green">東京タワー</span>があります</div>
+                <div class="translation">东京有东京塔</div>
+            </div>
+            
+            <p>基本句式A，强调的是存在的"在"，而句式B，则是存在的"存"，也就是"有"的意思。</p>
+            
+            <p>表示地点的名词后，使用助词<span class="highlight-blue">に</span>来提示存在的位置地点，而表示<span class="highlight-green">物</span>的名词后，使用助词<span class="highlight-green">が</span>提示存在的主体。</p>
+            
+            <p>存在句的基本句型为：<strong>場所 に 物 が あります</strong>。</p>
+            
+            <div class="exercise">
+                <h3>🖊️ 练习</h3>
+                <p>4）桌子上有蛋糕：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案">
+                
+                <p>5）东京有很多好吃的食物：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案">
+                
+                <p>6）房间里有桌子：</p>
+                <input type="text" class="answer-input" placeholder="在这里输入你的答案">
+                
+                <button class="btn">检查答案</button>
+            </div>
+            
+            <p>以上6个句子，都是针对"某地有什么"问题的回答。</p>
+            <p>疑问句形式：<strong>場所 に 何 が ありますか</strong>。</p>
+        </section>
+        
+        <section class="card">
+            <h2>🧠 三、存在的主体是否有意志？</h2>
+            <p>日语中，表示存在的动词有两个：</p>
+            <ul>
+                <li><strong>ある・あります</strong> - 用于无意志的主体，包括植物</li>
+                <li><strong>いる・います</strong> - 用于有意志的主体，人、动物等</li>
+            </ul>
+            
+            <div class="example">
+                <div class="japanese">机の上に猫がいます</div>
+                <div class="translation">桌子上有猫</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">猫は机の上にいます</div>
+                <div class="translation">猫在桌子上</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">部屋の中に学生がいます</div>
+                <div class="translation">房间里有学生</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">学生は部屋の中にいます</div>
+                <div class="translation">学生在房间里</div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>✅ 四、肯定与否定</h2>
+            
+            <div class="example">
+                <div class="japanese">A: ペンがありますか。</div>
+                <div class="japanese">B: はい、あります。いいえ、ありません。</div>
+                <div class="translation">A: 有笔吗？ B: 是的，有。不，没有。</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">A: 山田さん、いますか。</div>
+                <div class="japanese">B: はい、います。いいえ、いません。</div>
+                <div class="translation">A: 山田在吗？ B: 是的，在。不，不在。</div>
+            </div>
+            
+            <p>询问存在的物品/动物时，用【何】而询问人的时候，用【誰】</p>
+            
+            <div class="example">
+                <div class="japanese">A: カバンの中に何がありますか。</div>
+                <div class="japanese">B: ノートがあります。</div>
+                <div class="translation">A: 包里有什么？ B: 有笔记本。</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">A: 部屋の中に誰がいますか。</div>
+                <div class="japanese">B: 山田さんがいます。</div>
+                <div class="translation">A: 房间里有谁？ B: 有山田。</div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>📊 存在句总结表</h2>
+            
+            <table class="summary-table">
+                <tr>
+                    <th>存在句</th>
+                    <th>非意志的事物</th>
+                    <th>有意志的人/动物</th>
+                </tr>
+                <tr>
+                    <td>存在<br>(某地有某物)</td>
+                    <td>場所 に ～がある</td>
+                    <td>場所 に ～がいる</td>
+                </tr>
+                <tr>
+                    <td>所在<br>(某物在某地)</td>
+                    <td>～は 場所 に ある</td>
+                    <td>～は 場所 に いる</td>
+                </tr>
+                <tr>
+                    <td>例句</td>
+                    <td>
+                        <div class="japanese">机の上にペンがあります。</div>
+                        <div class="translation">桌子上有笔。</div>
+                        <div class="japanese">ペンは机の上にあります。</div>
+                        <div class="translation">笔在桌子上。</div>
+                    </td>
+                    <td>
+                        <div class="japanese">車の中に子供がいます。</div>
+                        <div class="translation">车里有小孩。</div>
+                        <div class="japanese">子供は車の中にいます。</div>
+                        <div class="translation">小孩在车里。</div>
+                    </td>
+                </tr>
+            </table>
+            
+            <h3>❓ 疑问句形式</h3>
+            <ul>
+                <li>某物在哪里？/某人在哪里？<br>
+                    <strong>某物 は どこ にありますか。</strong><br>
+                    <strong>某人 は どこ にいますか。</strong>
+                </li>
+                <li>某地有什么？/某地有谁？<br>
+                    <strong>某地 に 何 がありますか。</strong><br>
+                    <strong>某地 に 誰 がいますか。</strong>
+                </li>
+            </ul>
+            
+            <div class="example">
+                <div class="japanese">A: ペンはどこにありますか。</div>
+                <div class="japanese">B: ペンはカバンの中にあります。</div>
+                <div class="translation">A: 笔在哪里？ B: 笔在包里。</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">A: カバンの中に何がありますか。</div>
+                <div class="japanese">B: カバンの中にペンがあります。</div>
+                <div class="translation">A: 包里有什么？ B: 包里有笔。</div>
+            </div>
+            
+            <div class="example">
+                <div class="japanese">A: ペンはカバンの中にありますか。</div>
+                <div class="japanese">B: いいえ、ありません。</div>
+                <div class="translation">A: 笔在包里吗？ B: 不，不在。</div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>《中学生日语》第五课 - 存在句学习资料</p>
+        <p>© 2023 日语学习网站 | Mac版本优化</p>
+    </footer>
+
+    <script>
+        // 答案检查功能
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const exercise = this.closest('.exercise');
+                const inputs = exercise.querySelectorAll('.answer-input');
+                let allFilled = true;
+                
+                inputs.forEach(input => {
+                    if (input.value.trim() === '') {
+                        input.style.borderColor = '#ff6b6b';
+                        input.style.background = '#fff5f5';
+                        allFilled = false;
+                    } else {
+                        input.style.borderColor = '#4caf50';
+                        input.style.background = '#f0f9f0';
+                    }
+                });
+                
+                if (allFilled) {
+                    // 显示成功消息
+                    const successMsg = document.createElement('div');
+                    successMsg.style.cssText = `
+                        background: #4caf50;
+                        color: white;
+                        padding: 1rem;
+                        border-radius: 8px;
+                        margin-top: 1rem;
+                        text-align: center;
+                        font-weight: bold;
+                    `;
+                    successMsg.textContent = '✅ 答案已提交！请对照教材检查正确性。';
+                    
+                    // 移除之前可能存在的消息
+                    const oldMsg = exercise.querySelector('.success-msg');
+                    if (oldMsg) oldMsg.remove();
+                    
+                    successMsg.className = 'success-msg';
+                    exercise.appendChild(successMsg);
+                } else {
+                    alert('请填写所有练习答案！');
+                }
+            });
+        });
+        
+        // 重置输入框样式
+        document.querySelectorAll('.answer-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderColor = '#ccc';
+                this.style.background = 'white';
+            });
+        });
+        
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
